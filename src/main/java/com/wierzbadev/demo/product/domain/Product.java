@@ -4,10 +4,12 @@ import com.wierzbadev.demo.product.domain.valueobject.ProductId;
 import com.wierzbadev.demo.product.domain.valueobject.ProductName;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class Product {
 
