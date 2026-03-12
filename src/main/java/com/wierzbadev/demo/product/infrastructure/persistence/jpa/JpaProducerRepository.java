@@ -2,6 +2,7 @@ package com.wierzbadev.demo.product.infrastructure.persistence.jpa;
 
 import com.wierzbadev.demo.product.domain.Producer;
 import com.wierzbadev.demo.product.domain.ProducerRepository;
+import com.wierzbadev.demo.product.domain.Product;
 import com.wierzbadev.demo.product.domain.valueobject.ProducerId;
 import com.wierzbadev.demo.product.infrastructure.mapper.ProducerMapper;
 import com.wierzbadev.demo.product.infrastructure.persistence.repository.SpringProducerRepository;
@@ -21,5 +22,11 @@ public class JpaProducerRepository implements ProducerRepository {
     public Optional<Producer> findById(ProducerId id) {
         return repository.findById(id.id())
                 .map(mapper::toDomain);
+    }
+
+    @Override
+    public ProducerId save(Producer producer) {
+        var result = repository.save(mapper.toEntity(producer));
+        return ProducerId.from(result.getId());
     }
 }
