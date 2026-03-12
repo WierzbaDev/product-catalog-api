@@ -1,5 +1,5 @@
 package com.wierzbadev.demo.product.domain;
 
 public interface ProductRepository {
-    void save(Product product);
+    Product save(Product product);
 }

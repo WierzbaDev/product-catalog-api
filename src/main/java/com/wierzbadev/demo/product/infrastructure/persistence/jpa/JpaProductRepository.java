@@ -15,7 +15,8 @@ public class JpaProductRepository implements ProductRepository {
     private final ProductMapper mapper;
 
     @Override
-    public void save(Product product) {
-        repository.save(mapper.toEntity(product));
+    public Product save(Product product) {
+        var result = repository.save(mapper.toEntity(product));
+        return mapper.toDomain(result);
     }
 }
