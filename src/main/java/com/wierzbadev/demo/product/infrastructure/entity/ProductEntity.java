@@ -21,7 +21,8 @@ public class ProductEntity {
     @Column(nullable = false)
     private String name;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "producer_id", nullable = false)
     private ProducerEntity producer;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)

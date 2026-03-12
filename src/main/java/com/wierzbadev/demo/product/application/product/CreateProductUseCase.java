@@ -29,7 +29,7 @@ public class CreateProductUseCase {
         ProducerId producerId = ProducerId.from(cmd.producerId());
 
         Producer producer = producerRepository.findById(producerId)
-                        .orElseThrow();
+                        .orElseThrow(() -> new IllegalArgumentException("producer not found"));
 
         product.addProducer(producer);
 

@@ -1,5 +1,6 @@
 package com.wierzbadev.demo.product.infrastructure.mapper;
 
+import com.wierzbadev.demo.product.application.dto.ProductDto;
 import com.wierzbadev.demo.product.domain.Producer;
 import com.wierzbadev.demo.product.domain.Product;
 import com.wierzbadev.demo.product.domain.ProductAttribute;
@@ -12,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -51,5 +54,23 @@ public class ProductMapper {
         entity.setAttributes(entities);
 
         return entity;
+    }
+
+    public ProductDto toDto(Product product) {
+
+        Map<String, String> attributes =
+                product.getAttributes()
+                        .stream()
+                        .collect(Collectors.toMap(
+                                a -> a.getName().name(),
+                                a -> a.getValue().value()
+                        ));
+
+        return new ProductDto(
+                product.getId().value(),
+                product.getName().value(),
+                product.getProducer().getName().value(),
+                attributes
+        );
     }
 }
