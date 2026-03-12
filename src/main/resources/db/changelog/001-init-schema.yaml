@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: mateuszwierzbianski
+
+      changes:
+
+        - createTable:
+            tableName: producers
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: country
+                  type: varchar(255)
+
+        - createTable:
+            tableName: products
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: producer_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: product_attributes
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: product_id
+                  type: uuid
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: attribute_value
+                  type: varchar(255)
+
+        - addForeignKeyConstraint:
+            baseTableName: products
+            baseColumnNames: producer_id
+            referencedTableName: producers
+            referencedColumnNames: id
+            constraintName: fk_product_producer
+
+        - addForeignKeyConstraint:
+            baseTableName: product_attributes
+            baseColumnNames: product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            constraintName: fk_attribute_product
