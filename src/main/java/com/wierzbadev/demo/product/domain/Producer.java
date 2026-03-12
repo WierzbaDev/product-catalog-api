@@ -17,12 +17,14 @@ public class Producer {
 
     private CountryName countryName;
 
-    public void updateProducer(ProducerName name) {
-        this.name = name;
-    }
+    public void update(ProducerName name, CountryName country) {
+        if (name != null) {
+            this.name = name;
+        }
 
-    public void updateCountryName(CountryName countryName) {
-        this.countryName = countryName;
+        if (country != null) {
+            this.countryName = country;
+        }
     }
 
     public static Producer restore(
