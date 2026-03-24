@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Date;
 import java.util.UUID;
 
 @Getter
@@ -22,4 +23,7 @@ public class ProducerEntity {
     private String name;
 
     private String country;
+
+    @Column(name = "registered_at")
+    private Date registeredAt;
 }
